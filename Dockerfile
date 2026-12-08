@@ -41,7 +41,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
       -o /out/orb ./cmd/orb
 
 # Minimal runtime image: no shell, no package manager, runs as non-root.
-FROM gcr.io/distroless/static:nonroot@sha256:aafe993665bf6200db38a02c11a9351e782a84b6a45e7f33b6695638c88e3931
+FROM gcr.io/distroless/static:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
 
 COPY --from=build /out/orb /usr/local/bin/orb
 COPY LICENSE /licenses/LICENSE
